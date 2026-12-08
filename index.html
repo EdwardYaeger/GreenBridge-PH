@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenBridge PH · Closing the Green Technology Gap</title>
+  <meta name="description" content="GreenBridge PH is Group 4's SDG 17 project proposal (Target 17.7): using information technology to bring environmentally sound technologies to Philippine public schools." />
+  <meta name="theme-color" content="#07131f" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <meta property="og:title" content="GreenBridge PH · Closing the Green Technology Gap" />
+  <meta property="og:description" content="An SDG 17 (Target 17.7) project proposal by Group 4, BSIT 3 - DSBA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <svg class="loader__mark" viewBox="0 0 64 64" fill="none">
+        <path class="draw" d="M6 44 C 18 14, 46 14, 58 44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path class="draw d2" d="M6 44 H58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path class="draw d3" d="M18 44 V29 M32 44 V22 M46 44 V29" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="loader__word"><span>Green</span><span>Bridge</span></div>
+      <div class="loader__count"><span id="loaderCount">0</span>%</div>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#home" class="brand" aria-label="GreenBridge PH home">
+      <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M6 44 C 18 14, 46 14, 58 44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M6 44 H58" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <path d="M18 44 V29 M32 44 V22 M46 44 V29" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span>GreenBridge<em>PH</em></span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Main">
+      <a href="#project">Project</a>
+      <a href="#sdg">SDG 17</a>
+      <a href="#problem">Problem</a>
+      <a href="#vision">Vision</a>
+      <a href="#solution">Solution</a>
+      <a href="#budget">Budget</a>
+      <a href="#monitoring">M&amp;E</a>
+      <a href="#references">References</a>
+    </nav>
+    <a href="#calculator" class="btn btn--sm btn--glow nav__cta magnetic">Impact calculator</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas class="hero__canvas" id="bridgeCanvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="eyebrow hero__eyebrow"><span class="dot"></span> SDG 17 · Target 17.7 · Project proposal by Group 4</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Closing the</span></span>
+          <span class="line"><span class="grad">green technology</span></span>
+          <span class="line"><span>gap.</span></span>
+        </h1>
+        <p class="hero__sub">Information technology and the transfer of environmentally sound technologies to developing countries, starting with three public schools in Las Piñas City.</p>
+        <div class="hero__actions">
+          <a href="#problem" class="btn btn--glow magnetic">See the problem <span class="arrow">→</span></a>
+          <a href="#solution" class="btn btn--ghost magnetic">Our solution</a>
+        </div>
+      </div>
+      <div class="hero__legend" aria-hidden="true">
+        <span><i class="lg lg--a"></i>Technology providers</span>
+        <span><i class="lg lg--b"></i>Developing communities</span>
+      </div>
+      <a href="#project" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Partnerships for the Goals</span><i>✦</i><span>Environmentally sound technologies</span><i>✦</i><span>Smart energy monitoring</span><i>✦</i><span>Rooftop solar for schools</span><i>✦</i><span>Filipino IT talent</span><i>✦</i><span>Open data</span><i>✦</i>
+        <span>Partnerships for the Goals</span><i>✦</i><span>Environmentally sound technologies</span><i>✦</i><span>Smart energy monitoring</span><i>✦</i><span>Rooftop solar for schools</span><i>✦</i><span>Filipino IT talent</span><i>✦</i><span>Open data</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ 1. PROJECT / TITLE ============ -->
+    <section class="section" id="project">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>01</span> The project</p>
+          <h2 class="h2" data-split>Closing the Green Technology Gap: Information Technology and the Transfer of Environmentally Sound Technologies to Developing Countries</h2>
+        </div>
+        <div class="split">
+          <div class="split__text" data-reveal>
+            <p class="lead"><strong>GreenBridge PH</strong> is our technology campaign for SDG 17. It connects Philippine public schools with green technologies they usually cannot afford or maintain, and trains Filipino IT students to install, run and repair them.</p>
+            <p>The name comes from the idea at the center of Target 17.7: building a bridge between the countries and companies that make clean technology and the communities that need it most. We start small, with one city and three schools, so the model can be tested, measured and copied.</p>
+          </div>
+          <div class="facts" data-reveal-stagger>
+            <div class="fact spot"><span class="fact__k">What</span><span class="fact__v">An online green-tech hub, IoT energy monitoring and rooftop solar for schools, plus a skills bootcamp</span></div>
+            <div class="fact spot"><span class="fact__k">Who</span><span class="fact__v">Public school students, teachers and staff, IT student volunteers, the city government and partners</span></div>
+            <div class="fact spot"><span class="fact__k">Where</span><span class="fact__v">Las Piñas City, Metro Manila, Philippines</span></div>
+            <div class="fact spot"><span class="fact__k">When</span><span class="fact__v">A 12-month pilot, January to December 2027</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2–3. SDG + TARGETS ============ -->
+    <section class="section section--deep" id="sdg">
+      <div class="container">
+        <div class="sdg-intro">
+          <div class="sdg-badge" data-reveal>
+            <div class="sdg-badge__ring" aria-hidden="true">
+              <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84" /></svg>
+            </div>
+            <div class="sdg-badge__num">17</div>
+            <div class="sdg-badge__label">Partnerships<br/>for the Goals</div>
+          </div>
+          <div>
+            <p class="kicker" data-reveal><span>02</span> Chosen SDG</p>
+            <h2 class="h2" data-split>Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development.</h2>
+            <p class="muted" data-reveal>SDG 17 is the goal that makes the other sixteen possible. It covers money, technology, skills, trade and cooperation between countries. As IT students, we chose it because its technology targets are about getting useful tools into the hands of the people who need them (United Nations, n.d.-a).</p>
+            <div class="stat-row" data-reveal-stagger>
+              <div class="stat"><span class="stat__n" data-count="19">0</span><span class="stat__l">targets in SDG 17</span></div>
+              <div class="stat"><span class="stat__n" data-count="5">0</span><span class="stat__l">target areas</span></div>
+              <div class="stat"><span class="stat__n" data-count="2030">0</span><span class="stat__l">year the SDGs aim for</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="targets">
+          <div class="targets__head">
+            <div>
+              <p class="kicker" data-reveal><span>03</span> The 19 targets</p>
+              <h3 class="h3" data-reveal>Explore every target of SDG 17</h3>
+            </div>
+            <div class="targets__tools" data-reveal>
+              <div class="chips" id="targetChips" role="tablist" aria-label="Filter targets by area"></div>
+              <label class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <input type="search" id="targetSearch" placeholder="Search targets…" aria-label="Search targets" />
+              </label>
+            </div>
+          </div>
+          <div class="targets__grid" id="targetGrid"></div>
+          <p class="source">Target text: United Nations (n.d.-a), sdgs.un.org/goals/goal17.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4–5. PROBLEM + CONTEXT ============ -->
+    <section class="section section--paper" id="problem">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>04</span> Chosen target: the source of the problem</p>
+        </div>
+
+        <figure class="target-quote" data-reveal>
+          <span class="target-quote__num">17.7</span>
+          <blockquote>Promote the development, transfer, dissemination and diffusion of environmentally sound technologies to developing countries on favourable terms, including on concessional and preferential terms, as mutually agreed.</blockquote>
+          <figcaption><strong>Indicator 17.7.1:</strong> Total amount of funding for developing countries to promote the development, transfer, dissemination and diffusion of environmentally sound technologies (United Nations, n.d.-a; UNEP, 2025).</figcaption>
+        </figure>
+
+        <div class="section__head section__head--mt">
+          <p class="kicker" data-reveal><span>05</span> Context of the problem</p>
+          <h2 class="h2" data-split>Clean technology exists. Getting it to the people who need it is the hard part.</h2>
+        </div>
+
+        <div class="context">
+          <div class="context__text" data-reveal>
+            <p>Environmentally sound technologies (ESTs) are technologies that pollute less, use resources sustainably, recycle more of their wastes, and handle residual waste more responsibly than the technologies they replace (UNSD, 2025). Many of them are now digital. Smart grids, Internet of Things sensors, energy-efficient data centers and solar systems all depend on IT to work.</p>
+            <p>These technologies are mostly developed and supplied by a small group of advanced economies, while most developing countries lag behind in their readiness to use, adopt and adapt them (UNCTAD, 2023b). UNCTAD warns that developed countries are getting most of the benefits of green technologies, and that the gap is kept in place by weak ICT connectivity and digital skills, high costs, and inconsistent international rules on trade, intellectual property and climate (UNCTAD, 2023a). Even measuring progress is hard. UNEP is still building the methods countries need to report EST funding under Indicator 17.7.1 (UNEP, 2025).</p>
+            <p>The Philippines shows this clearly. Electricity here is among the most expensive in the region, and rooftop solar now pays for itself in about three years (Ember, 2026). Yet the upfront cost still keeps solar out of reach for the households and institutions that most need the savings, and bank loans for solar often exclude low-income and informally employed workers (Eco-Business, 2026). When equipment does arrive, there are too few local technicians to maintain it, and broken electronics add to a global e-waste problem: only 22.3% of the world's 62 million tonnes of e-waste in 2022 was documented as properly collected and recycled (ITU &amp; UNITAR, 2024).</p>
+          </div>
+          <div class="context__stats" data-reveal-stagger>
+            <div class="kpi spot">
+              <span class="kpi__n"><span>₱</span><span data-count="12.43" data-decimals="2">0</span></span>
+              <span class="kpi__l">nationwide average electricity rate per kWh in June 2026, the highest in ASEAN (Asia News Network, 2026)</span>
+            </div>
+            <div class="kpi spot">
+              <span class="kpi__n"><span>₱</span><span data-count="15.55" data-decimals="2">0</span></span>
+              <span class="kpi__l">Meralco's typical household rate per kWh in November 2026 (Manila Bulletin, 2026)</span>
+            </div>
+            <div class="kpi spot">
+              <span class="kpi__n"><span data-count="3.1" data-decimals="1">0</span><span class="u">yrs</span></span>
+              <span class="kpi__l">payback time for residential rooftop solar in May 2026, down from 4 years (Ember, 2026)</span>
+            </div>
+            <div class="kpi spot">
+              <span class="kpi__n"><span data-count="1">0</span><span class="u">%</span></span>
+              <span class="kpi__l">of the country's theoretical rooftop solar potential is in use, about 1,300 of 106,000 MW (Ember, 2026)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="where" data-reveal-stagger>
+          <div class="where__card spot">
+            <span class="where__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <h4>Place</h4>
+            <p>Las Piñas City, Metro Manila. Public secondary schools pay commercial electricity rates out of tight budgets, and their roofs sit unused under strong sun of 4.5 to 5.5 kWh per square meter per day (Asia News Network, 2026).</p>
+          </div>
+          <div class="where__card spot">
+            <span class="where__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c.3-2.6 1.7-4.5 4-4.5 1.6 0 2.5.6 2.5.6"/></svg></span>
+            <h4>People</h4>
+            <p>Students and teachers who sit in hot classrooms and pay for the power, school maintenance staff with no training in solar or smart meters, and IT students who have the skills but few chances to use them for their community.</p>
+          </div>
+          <div class="where__card spot">
+            <span class="where__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h4>Time</h4>
+            <p>2026 brought sharp increases in electricity prices and a rush to rooftop solar (Ember, 2026). Public institutions have mostly been left out of that rush, which makes now a good time to act.</p>
+          </div>
+        </div>
+
+        <div class="problem-statement" data-reveal>
+          <p class="problem-statement__label">Problem statement</p>
+          <p class="problem-statement__text">Developing countries lack affordable access to, and the local technical capacity to adopt and maintain, IT-enabled environmentally sound technologies, which slows both their digital development and their path to sustainability.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISION ============ -->
+    <section class="section section--vision" id="vision">
+      <div class="container">
+        <p class="kicker kicker--center" data-reveal><span>06</span> Vision</p>
+        <p class="vision-text" id="visionText">By 2030, every Philippine community can access, afford and maintain the green technologies it needs, with Filipino IT talent building and supporting them.</p>
+        <p class="vision-note" data-reveal>In the mid-term, GreenBridge PH wants to become the go-to bridge between Philippine schools and local governments and the people, partners and programs that make clean technology possible. In the long term, we want this model running in cities across the country.</p>
+      </div>
+    </section>
+
+    <!-- ============ OBJECTIVES ============ -->
+    <section class="section section--paper" id="objectives">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>07</span> Objectives</p>
+          <h2 class="h2" data-split>Five objectives that lead to the vision</h2>
+          <p class="muted" data-reveal>Each objective has a clear measure, so we will know if the pilot worked. All are set for the 12-month pilot.</p>
+        </div>
+        <ol class="objectives" data-reveal-stagger>
+          <li class="obj spot">
+            <span class="obj__n">01</span>
+            <div>
+              <h3>Open access</h3>
+              <p>Launch the GreenBridge Hub, a free bilingual (English and Filipino) web platform listing at least <strong>50 affordable environmentally sound technologies</strong> and <strong>20 funding and partner programs</strong>, by Month 4.</p>
+            </div>
+            <span class="obj__tag">Access</span>
+          </li>
+          <li class="obj spot">
+            <span class="obj__n">02</span>
+            <div>
+              <h3>Smart, clean schools</h3>
+              <p>Install IoT energy monitoring and a <strong>5 kWp rooftop solar system</strong> in each of <strong>3 public schools</strong> by Month 8, and cut each school's grid electricity use by <strong>at least 20%</strong>.</p>
+            </div>
+            <span class="obj__tag">Adoption</span>
+          </li>
+          <li class="obj spot">
+            <span class="obj__n">03</span>
+            <div>
+              <h3>Local skills</h3>
+              <p>Train <strong>120 IT students</strong> and <strong>30 school staff</strong> to install, monitor and maintain these systems, with at least <strong>80% passing</strong> a hands-on assessment.</p>
+            </div>
+            <span class="obj__tag">Capacity</span>
+          </li>
+          <li class="obj spot">
+            <span class="obj__n">04</span>
+            <div>
+              <h3>Stronger partnerships</h3>
+              <p>Sign at least <strong>3 partnership agreements</strong> (city government, a government agency and a private company) and reach <strong>10,000 people</strong> through the campaign.</p>
+            </div>
+            <span class="obj__tag">Partnership</span>
+          </li>
+          <li class="obj spot">
+            <span class="obj__n">05</span>
+            <div>
+              <h3>Open data</h3>
+              <p>Publish <strong>4 quarterly open-data reports</strong> on energy saved, money saved and funding raised for green technology, following the idea behind Indicator 17.7.1.</p>
+            </div>
+            <span class="obj__tag">Accountability</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TECHNOLOGY / SOLUTION ============ -->
+    <section class="section" id="solution">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>08</span> Technology</p>
+          <h2 class="h2" data-split>Four connected parts, one system</h2>
+          <p class="muted" data-reveal>Each part answers one piece of the problem: access, adoption, skills and awareness.</p>
+        </div>
+
+        <div class="tabs" id="solutionTabs">
+          <div class="tabs__list" role="tablist" aria-label="Solution components" data-reveal>
+            <button role="tab" aria-selected="true" aria-controls="tab-hub" id="t-hub" class="tab is-active"><span>01</span>GreenBridge Hub</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-iot" id="t-iot" class="tab"><span>02</span>Smart Campus IoT</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-solar" id="t-solar" class="tab"><span>03</span>Solar for Schools</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-skills" id="t-skills" class="tab"><span>04</span>GreenTech Skills</button>
+            <span class="tabs__ink" id="tabInk"></span>
+          </div>
+
+          <div class="tabs__panels" data-reveal>
+            <article class="panel is-active" role="tabpanel" id="tab-hub" aria-labelledby="t-hub">
+              <div class="panel__text">
+                <p class="panel__problem">Solves: <em>communities don't know what technology exists or how to fund it</em></p>
+                <h3>GreenBridge Hub</h3>
+                <p>A free, mobile-friendly web platform. Schools, barangays and small businesses can browse a catalog of affordable green technologies, compare costs and payback, and find matching funding or partner programs.</p>
+                <ul class="checks">
+                  <li>EST catalog with filters for cost, sector and difficulty</li>
+                  <li>Funding and partner directory, including how to request free technical assistance from the UN's Climate Technology Centre and Network (CTCN, n.d.)</li>
+                  <li>Built-in savings calculator, like the one on this page</li>
+                  <li>Public dashboard showing live data from the pilot schools</li>
+                </ul>
+              </div>
+              <div class="panel__visual">
+                <div class="mock">
+                  <div class="mock__bar"><i></i><i></i><i></i><span>greenbridge.ph/hub</span></div>
+                  <div class="mock__body">
+                    <div class="mock__search"></div>
+                    <div class="mock__cards">
+                      <div class="mcard"><b>Rooftop solar</b><small>Payback ~3 yrs</small><em class="mtag">Energy</em></div>
+                      <div class="mcard"><b>Smart meter kit</b><small>₱1,200 / node</small><em class="mtag">IoT</em></div>
+                      <div class="mcard"><b>LED retrofit</b><small>Save up to 50%</small><em class="mtag">Efficiency</em></div>
+                      <div class="mcard"><b>E-waste drop-off</b><small>Free pickup</small><em class="mtag">Circular</em></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="tab-iot" aria-labelledby="t-iot" hidden>
+              <div class="panel__text">
+                <p class="panel__problem">Solves: <em>schools can't see where their energy goes</em></p>
+                <h3>Smart Campus IoT</h3>
+                <p>Low-cost sensor nodes (an ESP32 microcontroller and a PZEM-004T energy meter) on each school's main circuits send readings every minute over Wi-Fi to a cloud database. A dashboard shows teachers and staff which rooms and appliances use the most power.</p>
+                <ul class="checks">
+                  <li>12 sensor nodes per school, about ₱1,200 each (Makerlab Electronics, n.d.)</li>
+                  <li>Live dashboard and weekly email summaries</li>
+                  <li>Alerts for equipment left on after class hours</li>
+                  <li>Data feeds the quarterly open-data reports</li>
+                </ul>
+              </div>
+              <div class="panel__visual">
+                <svg class="arch" viewBox="0 0 420 300" role="img" aria-label="Diagram: sensors send data to a gateway, then to the cloud, then to the dashboard and the Hub">
+                  <defs>
+                    <linearGradient id="archG" x1="0" x2="1"><stop offset="0" stop-color="#3EE4A0"/><stop offset="1" stop-color="#5BB6FF"/></linearGradient>
+                  </defs>
+                  <g class="arch__flow">
+                    <path d="M95 70 H160" /><path d="M95 150 H160" /><path d="M95 230 H160" />
+                    <path d="M240 150 H285" /><path d="M355 125 V80" /><path d="M355 175 V220" />
+                  </g>
+                  <g class="arch__node"><rect x="15" y="45" width="80" height="50" rx="12"/><text x="55" y="75">Sensor</text></g>
+                  <g class="arch__node"><rect x="15" y="125" width="80" height="50" rx="12"/><text x="55" y="155">Sensor</text></g>
+                  <g class="arch__node"><rect x="15" y="205" width="80" height="50" rx="12"/><text x="55" y="235">Sensor</text></g>
+                  <g class="arch__node arch__node--hi"><rect x="160" y="110" width="80" height="80" rx="16"/><text x="200" y="146">Wi-Fi</text><text x="200" y="164">gateway</text></g>
+                  <g class="arch__node arch__node--hi"><rect x="285" y="125" width="130" height="50" rx="12"/><text x="350" y="155">Cloud database</text></g>
+                  <g class="arch__node"><rect x="295" y="30" width="110" height="50" rx="12"/><text x="350" y="60">Dashboard</text></g>
+                  <g class="arch__node"><rect x="295" y="220" width="110" height="50" rx="12"/><text x="350" y="250">GreenBridge Hub</text></g>
+                </svg>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="tab-solar" aria-labelledby="t-solar" hidden>
+              <div class="panel__text">
+                <p class="panel__problem">Solves: <em>clean power costs too much upfront</em></p>
+                <h3>Solar for Schools</h3>
+                <p>A 5 kWp grid-tied rooftop solar system for each pilot school, installed by a licensed partner with trained students assisting. Partners and the city share the upfront cost, which is the "favourable terms" Target 17.7 asks for. Schools pay nothing upfront and keep the savings.</p>
+                <ul class="checks">
+                  <li>Inverter with Wi-Fi monitoring, linked to the IoT dashboard</li>
+                  <li>Net-metering application so extra daytime power is credited</li>
+                  <li>About 6,400 kWh of clean power per school each year</li>
+                  <li>Supports the government's energy-saving duties under the Energy Efficiency and Conservation Act (Republic Act No. 11285, 2019)</li>
+                </ul>
+              </div>
+              <div class="panel__visual">
+                <div class="sun-visual" aria-hidden="true">
+                  <div class="sun"></div>
+                  <div class="rays"></div>
+                  <div class="roof">
+                    <div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div><div class="pv"></div>
+                  </div>
+                  <div class="school"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="tab-skills" aria-labelledby="t-skills" hidden>
+              <div class="panel__text">
+                <p class="panel__problem">Solves: <em>no local people to install and fix it</em></p>
+                <h3>GreenTech Skills Bootcamp</h3>
+                <p>Four cohorts of hands-on weekend training held at the Southville International School and Colleges computer lab. IT students and school staff learn to wire sensors, read dashboards, do basic solar checks and handle e-waste safely.</p>
+                <ul class="checks">
+                  <li>Modules: IoT basics, energy data, solar safety, repair and e-waste</li>
+                  <li>Pre-test, post-test and a hands-on practical assessment</li>
+                  <li>Certificate for those who pass</li>
+                  <li>Trained students become "GreenBridge Techs" for the schools</li>
+                </ul>
+                <p class="panel__note">Awareness campaign: social media, school roadshows and a GreenTech Expo in Month 10 run alongside all four parts.</p>
+              </div>
+              <div class="panel__visual">
+                <div class="modules">
+                  <div class="module"><span>M1</span>IoT &amp; sensors</div>
+                  <div class="module"><span>M2</span>Energy data &amp; dashboards</div>
+                  <div class="module"><span>M3</span>Solar PV safety &amp; checks</div>
+                  <div class="module"><span>M4</span>Repair &amp; e-waste</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFRASTRUCTURE & RESOURCES ============ -->
+    <section class="section section--deep" id="infrastructure">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>09</span> Infrastructure and resources</p>
+          <h2 class="h2" data-split>What we need to make it happen</h2>
+        </div>
+        <div class="infra" data-reveal-stagger>
+          <div class="infra__card spot">
+            <h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></span>Physical infrastructure</h3>
+            <ul>
+              <li>Rooftops and electrical panels of 3 pilot schools</li>
+              <li>SISC computer lab as the training hub</li>
+              <li>Safe mounting points and electrical upgrades</li>
+              <li>Internet connection at each school</li>
+            </ul>
+          </div>
+          <div class="infra__card spot">
+            <h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg></span>Digital infrastructure</h3>
+            <ul>
+              <li>Cloud hosting and database for the Hub and sensor data</li>
+              <li>Domain name and SSL certificate</li>
+              <li>GitHub repository for code and version control</li>
+              <li>Analytics for Hub visits and use</li>
+            </ul>
+          </div>
+          <div class="infra__card spot">
+            <h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>Equipment</h3>
+            <ul>
+              <li>Three 5 kWp solar systems with grid-tied inverters</li>
+              <li>36 ESP32 and PZEM-004T sensor nodes</li>
+              <li>Wi-Fi gateways with mobile data backup</li>
+              <li>Two Android phones for app testing</li>
+            </ul>
+          </div>
+          <div class="infra__card spot">
+            <h3><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c.3-2.6 1.7-4.5 4-4.5 1.6 0 2.5.6 2.5.6"/></svg></span>Human resources</h3>
+            <ul>
+              <li>Project team: the four Group 4 members</li>
+              <li>Faculty adviser from the IT department</li>
+              <li>Licensed electrical engineer and solar installer partner</li>
+              <li>Bootcamp trainers and student volunteers</li>
+            </ul>
+          </div>
+          <div class="infra__card spot infra__card--wide">
+            <h3><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg></span>Partners</h3>
+            <ul class="partners">
+              <li>Las Piñas City Government</li>
+              <li>Schools Division Office</li>
+              <li>Department of Energy</li>
+              <li>Department of Science and Technology</li>
+              <li>Department of Information and Communications Technology</li>
+              <li>Solar and electronics suppliers</li>
+              <li>Private company sponsors</li>
+              <li>UN Climate Technology Centre and Network</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BUDGET ============ -->
+    <section class="section section--paper" id="budget">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>10</span> Budget</p>
+          <h2 class="h2" data-split>Where every peso goes</h2>
+          <p class="muted" data-reveal>Estimated cost of the 12-month pilot in Philippine pesos. Hover over or tap a part of the chart or a row to see it. Prices are estimates from 2026 market reports and supplier listings, and will be confirmed with formal quotes.</p>
+        </div>
+        <div class="budget">
+          <div class="donut" data-reveal>
+            <svg viewBox="0 0 240 240" id="donut" role="img" aria-label="Budget breakdown chart"></svg>
+            <div class="donut__center">
+              <span class="donut__label" id="donutLabel">Total budget</span>
+              <span class="donut__value" id="donutValue">₱0</span>
+              <span class="donut__pct" id="donutPct">12-month pilot</span>
+            </div>
+          </div>
+          <div class="budget__table-wrap" data-reveal>
+            <table class="btable" id="budgetTable">
+              <thead><tr><th>Item</th><th>Computation</th><th class="r">Amount (₱)</th></tr></thead>
+              <tbody></tbody>
+              <tfoot></tfoot>
+            </table>
+          </div>
+        </div>
+        <div class="funding" data-reveal-stagger>
+          <div class="fund spot"><span class="fund__pct">40%</span><span>Las Piñas City Government (energy efficiency programs)</span></div>
+          <div class="fund spot"><span class="fund__pct">35%</span><span>Private company sponsors and solar suppliers</span></div>
+          <div class="fund spot"><span class="fund__pct">25%</span><span>Government science and technology grants</span></div>
+          <div class="fund spot"><span class="fund__pct">+</span><span>In-kind: free technical assistance requested through the CTCN (CTCN, n.d.)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALCULATOR ============ -->
+    <section class="section section--calc" id="calculator">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker kicker--center" data-reveal><span>✦</span> Try it</p>
+          <h2 class="h2" data-split>Impact calculator</h2>
+          <p class="muted" data-reveal>Move the sliders to see what rooftop solar could do for a group of schools. This is the same tool we plan to put in the GreenBridge Hub.</p>
+        </div>
+        <div class="calc" data-reveal>
+          <div class="calc__inputs">
+            <div class="range">
+              <div class="range__top"><label for="inSchools">Number of schools</label><output id="outSchools">3</output></div>
+              <input type="range" id="inSchools" min="1" max="50" step="1" value="3" />
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="inKwp">Solar size per school (kWp)</label><output id="outKwp">5</output></div>
+              <input type="range" id="inKwp" min="1" max="30" step="0.5" value="5" />
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="inSun">Peak sun hours per day</label><output id="outSun">4.5</output></div>
+              <input type="range" id="inSun" min="3.5" max="5.5" step="0.1" value="4.5" />
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="inRate">Electricity rate (₱/kWh)</label><output id="outRate">15.55</output></div>
+              <input type="range" id="inRate" min="8" max="20" step="0.05" value="15.55" />
+            </div>
+            <p class="calc__assume">Assumes a performance ratio of 0.78, an installed cost of ₱45,000 per kWp, and the Luzon-Visayas grid emission factor of 0.6836 tCO₂ per MWh for solar projects (DOE, n.d.). Results are estimates.</p>
+          </div>
+          <div class="calc__outputs">
+            <div class="out"><span class="out__l">Clean energy per year</span><span class="out__v"><span id="resKwh">0</span><small>kWh</small></span></div>
+            <div class="out"><span class="out__l">Money saved per year</span><span class="out__v"><small>₱</small><span id="resPeso">0</span></span></div>
+            <div class="out"><span class="out__l">CO₂ avoided per year</span><span class="out__v"><span id="resCo2">0</span><small>tonnes</small></span></div>
+            <div class="out"><span class="out__l">Payback time</span><span class="out__v"><span id="resPay">0</span><small>years</small></span></div>
+            <div class="meter"><span id="payMeter"></span><em>Payback within a 25-year panel life</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MONITORING & EVALUATION ============ -->
+    <section class="section section--paper" id="monitoring">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>11</span> Monitoring and evaluation</p>
+          <h2 class="h2" data-split>How we track progress and measure success</h2>
+          <p class="muted" data-reveal>The Gantt chart is our main monitoring tool. Hover over or tap a bar to see its months. Diamonds mark milestones.</p>
+        </div>
+
+        <div class="gantt-wrap" data-reveal>
+          <div class="gantt" id="gantt"></div>
+        </div>
+
+        <div class="me-grid">
+          <div data-reveal>
+            <h3 class="h3">Monitoring tools</h3>
+            <table class="mtable">
+              <thead><tr><th>What we monitor</th><th>Tool</th><th>How often</th></tr></thead>
+              <tbody>
+                <tr><td>Schedule and tasks</td><td>Gantt chart and shared task tracker</td><td>Weekly</td></tr>
+                <tr><td>Energy use and solar output</td><td>IoT dashboard and inverter app</td><td>Real time</td></tr>
+                <tr><td>Hub use</td><td>Web analytics (visits, searches, inquiries)</td><td>Monthly</td></tr>
+                <tr><td>Training progress</td><td>Attendance sheets and pre-tests</td><td>Per cohort</td></tr>
+                <tr><td>Campaign reach</td><td>Social media insights and event sign-ups</td><td>Monthly</td></tr>
+                <tr><td>Spending</td><td>Budget vs. actual tracker</td><td>Monthly</td></tr>
+                <tr><td>Funding for green tech</td><td>Funding log modeled on Indicator 17.7.1</td><td>Quarterly</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div data-reveal>
+            <h3 class="h3">Evaluation tools</h3>
+            <table class="mtable">
+              <thead><tr><th>Objective</th><th>Tool</th><th>Success indicator</th></tr></thead>
+              <tbody>
+                <tr><td>01 Access</td><td>Hub content audit and user survey</td><td>50+ ESTs, 20+ programs listed; 4/5 user rating</td></tr>
+                <tr><td>02 Adoption</td><td>Baseline vs. endline energy comparison</td><td>≥20% less grid power per school</td></tr>
+                <tr><td>03 Capacity</td><td>Post-test and hands-on checklist</td><td>≥80% of 150 trainees pass</td></tr>
+                <tr><td>04 Partnership</td><td>Signed agreements and reach report</td><td>3+ agreements, 10,000 people reached</td></tr>
+                <tr><td>05 Accountability</td><td>Quarterly report review</td><td>4 reports published on time</td></tr>
+                <tr><td>Overall</td><td>Midterm and final evaluation, focus groups, cost-benefit analysis</td><td>Positive feedback and a clear plan to scale</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEAM ============ -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker kicker--center" data-reveal><span>✦</span> The team</p>
+          <h2 class="h2" data-split>Group 4 · BSIT 3 - DSBA</h2>
+          <p class="muted" data-reveal>Southville International School and Colleges · G-ENG05E English at Work</p>
+        </div>
+        <div class="team" data-reveal-stagger>
+          <div class="member spot"><div class="avatar">RS</div><h3>Rafael John Sibal</h3><p>Member</p></div>
+          <div class="member spot"><div class="avatar">KR</div><h3>Kian Carlo Ricarze</h3><p>Member</p></div>
+          <div class="member spot"><div class="avatar">SV</div><h3>Sheramae Valencia</h3><p>Member</p></div>
+          <div class="member spot"><div class="avatar">PG</div><h3>Precious Nina Gonzalbo</h3><p>Member</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REFERENCES ============ -->
+    <section class="section section--paper" id="references">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="kicker" data-reveal><span>12</span> References</p>
+          <h2 class="h2" data-split>Sources we used</h2>
+          <p class="muted" data-reveal>APA 7th edition. <span id="refCount"></span></p>
+        </div>
+        <ol class="refs" id="refList"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M6 44 C 18 14, 46 14, 58 44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M6 44 H58" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <path d="M18 44 V29 M32 44 V22 M46 44 V29" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <strong>GreenBridge PH</strong>
+          <p>Closing the green technology gap, one community at a time.</p>
+        </div>
+      </div>
+      <p class="footer__meta">An SDG 17 project proposal by Group 4, BSIT 3 - DSBA, Southville International School and Colleges. Made for academic purposes.</p>
+      <a href="#home" class="totop magnetic" aria-label="Back to top">↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
