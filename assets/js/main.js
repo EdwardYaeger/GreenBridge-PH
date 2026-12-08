@@ -128,6 +128,7 @@
           links.forEach(l => l.classList.remove('is-active'));
           links.get(e.target.id).classList.add('is-active');
         }
+        if (e.target.id === 'calculator') $('#navCta').classList.toggle('is-active', e.isIntersecting);
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach(s => io.observe(s));

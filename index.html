@@ -51,9 +51,11 @@
       <a href="#solution">Solution</a>
       <a href="#budget">Budget</a>
       <a href="#monitoring">M&amp;E</a>
+      <a href="#team">Team</a>
       <a href="#references">References</a>
+      <a href="#calculator" class="nav__mcta">Impact calculator ✦</a>
     </nav>
-    <a href="#calculator" class="btn btn--sm btn--glow nav__cta magnetic">Impact calculator</a>
+    <a href="#calculator" class="btn btn--sm btn--glow nav__cta magnetic" id="navCta">Impact calculator <span class="nav__spark" aria-hidden="true">✦</span></a>
     <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
@@ -511,45 +513,6 @@
       </div>
     </section>
 
-    <!-- ============ CALCULATOR ============ -->
-    <section class="section section--calc" id="calculator">
-      <div class="container">
-        <div class="section__head section__head--center">
-          <p class="kicker kicker--center" data-reveal><span>✦</span> Try it</p>
-          <h2 class="h2" data-split>Impact calculator</h2>
-          <p class="muted" data-reveal>Move the sliders to see what rooftop solar could do for a group of schools. This is the same tool we plan to put in the GreenBridge Hub.</p>
-        </div>
-        <div class="calc" data-reveal>
-          <div class="calc__inputs">
-            <div class="range">
-              <div class="range__top"><label for="inSchools">Number of schools</label><output id="outSchools">3</output></div>
-              <input type="range" id="inSchools" min="1" max="50" step="1" value="3" />
-            </div>
-            <div class="range">
-              <div class="range__top"><label for="inKwp">Solar size per school (kWp)</label><output id="outKwp">5</output></div>
-              <input type="range" id="inKwp" min="1" max="30" step="0.5" value="5" />
-            </div>
-            <div class="range">
-              <div class="range__top"><label for="inSun">Peak sun hours per day</label><output id="outSun">4.5</output></div>
-              <input type="range" id="inSun" min="3.5" max="5.5" step="0.1" value="4.5" />
-            </div>
-            <div class="range">
-              <div class="range__top"><label for="inRate">Electricity rate (₱/kWh)</label><output id="outRate">15.55</output></div>
-              <input type="range" id="inRate" min="8" max="20" step="0.05" value="15.55" />
-            </div>
-            <p class="calc__assume">Assumes a performance ratio of 0.78, an installed cost of ₱45,000 per kWp, and the Luzon-Visayas grid emission factor of 0.6836 tCO₂ per MWh for solar projects (DOE, n.d.). Results are estimates.</p>
-          </div>
-          <div class="calc__outputs">
-            <div class="out"><span class="out__l">Clean energy per year</span><span class="out__v"><span id="resKwh">0</span><small>kWh</small></span></div>
-            <div class="out"><span class="out__l">Money saved per year</span><span class="out__v"><small>₱</small><span id="resPeso">0</span></span></div>
-            <div class="out"><span class="out__l">CO₂ avoided per year</span><span class="out__v"><span id="resCo2">0</span><small>tonnes</small></span></div>
-            <div class="out"><span class="out__l">Payback time</span><span class="out__v"><span id="resPay">0</span><small>years</small></span></div>
-            <div class="meter"><span id="payMeter"></span><em>Payback within a 25-year panel life</em></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ MONITORING & EVALUATION ============ -->
     <section class="section section--paper" id="monitoring">
       <div class="container">
@@ -606,10 +569,34 @@
           <p class="muted" data-reveal>Southville International School and Colleges · G-ENG05E English at Work</p>
         </div>
         <div class="team" data-reveal-stagger>
-          <div class="member spot"><div class="avatar">RS</div><h3>Rafael John Sibal</h3><p>Member</p></div>
-          <div class="member spot"><div class="avatar">KR</div><h3>Kian Carlo Ricarze</h3><p>Member</p></div>
-          <div class="member spot"><div class="avatar">SV</div><h3>Sheramae Valencia</h3><p>Member</p></div>
-          <div class="member spot"><div class="avatar">PG</div><h3>Precious Nina Gonzalbo</h3><p>Member</p></div>
+          <figure class="member spot">
+            <div class="member__photo"><img src="assets/img/team/rafael.jpg" alt="Photo of Rafael John Sibal" width="640" height="640" loading="lazy" /></div>
+            <figcaption>
+              <h3>Rafael John Sibal</h3>
+              <blockquote class="member__quote">Clean technology shouldn’t depend on where you live. We’re here to help close that gap, one school at a time.</blockquote>
+            </figcaption>
+          </figure>
+          <figure class="member spot">
+            <div class="member__photo"><img src="assets/img/team/kian.jpg" alt="Photo of Kian Carlo Ricarze" width="640" height="640" loading="lazy" /></div>
+            <figcaption>
+              <h3>Kian Carlo Ricarze</h3>
+              <blockquote class="member__quote">Every peso a school saves on electricity can go back to its students. That’s what keeps me working on this.</blockquote>
+            </figcaption>
+          </figure>
+          <figure class="member spot">
+            <div class="member__photo"><img src="assets/img/team/sheramae.jpg" alt="Photo of Sheramae Valencia" width="640" height="640" loading="lazy" /></div>
+            <figcaption>
+              <h3>Sheramae Valencia</h3>
+              <blockquote class="member__quote">Tools only make a difference when people know how to use and fix them. I want to help teach that part.</blockquote>
+            </figcaption>
+          </figure>
+          <figure class="member spot">
+            <div class="member__photo"><img src="assets/img/team/precious.jpg" alt="Photo of Precious Nina Gonzalbo" width="640" height="640" loading="lazy" /></div>
+            <figcaption>
+              <h3>Precious Nina Gonzalbo</h3>
+              <blockquote class="member__quote">The SDGs can feel far away, but they start with small, practical steps. This project is ours.</blockquote>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -623,6 +610,44 @@
           <p class="muted" data-reveal>APA 7th edition. <span id="refCount"></span></p>
         </div>
         <ol class="refs" id="refList"></ol>
+      </div>
+    </section>
+    <!-- ============ CALCULATOR ============ -->
+    <section class="section section--calc" id="calculator">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <p class="kicker kicker--center" data-reveal><span>✦</span> Try it</p>
+          <h2 class="h2" data-split>Impact calculator</h2>
+          <p class="muted" data-reveal>Move the sliders to see what rooftop solar could do for a group of schools. This is the same tool we plan to put in the GreenBridge Hub.</p>
+        </div>
+        <div class="calc" data-reveal>
+          <div class="calc__inputs">
+            <div class="range">
+              <div class="range__top"><label for="inSchools">Number of schools</label><output id="outSchools">3</output></div>
+              <input type="range" id="inSchools" min="1" max="50" step="1" value="3" />
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="inKwp">Solar size per school (kWp)</label><output id="outKwp">5</output></div>
+              <input type="range" id="inKwp" min="1" max="30" step="0.5" value="5" />
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="inSun">Peak sun hours per day</label><output id="outSun">4.5</output></div>
+              <input type="range" id="inSun" min="3.5" max="5.5" step="0.1" value="4.5" />
+            </div>
+            <div class="range">
+              <div class="range__top"><label for="inRate">Electricity rate (₱/kWh)</label><output id="outRate">15.55</output></div>
+              <input type="range" id="inRate" min="8" max="20" step="0.05" value="15.55" />
+            </div>
+            <p class="calc__assume">Assumes a performance ratio of 0.78, an installed cost of ₱45,000 per kWp, and the Luzon-Visayas grid emission factor of 0.6836 tCO₂ per MWh for solar projects (DOE, n.d.). Results are estimates.</p>
+          </div>
+          <div class="calc__outputs">
+            <div class="out"><span class="out__l">Clean energy per year</span><span class="out__v"><span id="resKwh">0</span><small>kWh</small></span></div>
+            <div class="out"><span class="out__l">Money saved per year</span><span class="out__v"><small>₱</small><span id="resPeso">0</span></span></div>
+            <div class="out"><span class="out__l">CO₂ avoided per year</span><span class="out__v"><span id="resCo2">0</span><small>tonnes</small></span></div>
+            <div class="out"><span class="out__l">Payback time</span><span class="out__v"><span id="resPay">0</span><small>years</small></span></div>
+            <div class="meter"><span id="payMeter"></span><em>Payback within a 25-year panel life</em></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
