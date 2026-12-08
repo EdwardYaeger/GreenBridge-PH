@@ -544,14 +544,14 @@
   /* ---------------- Gantt ---------------- */
   function initGantt() {
     const g = $('#gantt');
-    let html = '<div class="g-head">Activity</div>' + GB.months.map(m => `<div class="g-head">${m}</div>`).join('');
+    let html = '<div class="g-head g-head--task">Activity</div>' + GB.months.map(m => `<div class="g-head"><span class="m-long">${m}</span><span class="m-short">${m[0]}</span></div>`).join('');
     GB.gantt.forEach((row, ri) => {
       html += `<div class="g-task"><small>${row.group}</small>${row.task}</div><div class="g-row">`;
       row.bars.forEach(([s, e], bi) => {
         const tip = s === e ? GB.months[s - 1] + ' 2027' : `${GB.months[s - 1]}–${GB.months[e - 1]} 2027`;
-        html += `<div class="g-bar" style="grid-column:${s} / ${e + 1}; background:${row.color}; transition-delay:${ri * 0.08 + bi * 0.05}s" data-tip="${tip}"></div>`;
+        html += `<div class="g-bar${e >= 11 ? ' g-bar--end' : s <= 2 ? ' g-bar--start' : ''}" style="grid-column:${s} / ${e + 1}; background:${row.color}; transition-delay:${ri * 0.08 + bi * 0.05}s" data-tip="${tip}"></div>`;
       });
-      if (row.milestone) html += `<div class="g-ms" style="left:calc(${row.milestone / 12 * 100}% - 4px)"><span>${row.mlabel}</span></div>`;
+      if (row.milestone) html += `<div class="g-ms${row.milestone >= 9 ? ' g-ms--left' : ''}" style="left:calc(${row.milestone / 12 * 100}% - ${row.milestone === 12 ? 16 : 4}px)"><span>${row.mlabel}</span></div>`;
       html += '</div>';
     });
     g.innerHTML = html;
